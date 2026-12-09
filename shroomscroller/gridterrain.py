@@ -20,9 +20,9 @@ def gridterrain(game_data):
     for (y, data_pack) in enumerate(game_data[(rows + 1):]):
         for (x, data) in enumerate(data_pack):
             if data == "^":
-                traps.append((x, y))
+                traps.append((y, x)) # (x, y) written as (y, x) to correspond with how python reads grid coords (row first)
             elif data == "#":
-                obstacle.append((x, y))
+                obstacle.append((y, x))
             elif data == "G":
                 goal = (x, y)
 

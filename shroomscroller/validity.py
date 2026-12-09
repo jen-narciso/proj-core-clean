@@ -17,8 +17,12 @@ def input_validity(moves):
 
 # checks move validity
 
-def player_validation(move, grid):
-    ...
+def validity(player, newc_player, new_grid):
+    (p_row, p_col) = player
+    (n_row, n_col) = newc_player
 
-def enemy_validation(move, grid):
-    ...
+    if ((int(new_grid[1 + p_row][p_col]) == int(new_grid[1 + n_row][n_col])) or
+        (abs(int(new_grid[1 + p_row][p_col]) - int(new_grid[1 + n_row][n_col])) == 1) ):
+        return True
+    else:
+        return False

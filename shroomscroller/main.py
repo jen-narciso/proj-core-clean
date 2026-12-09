@@ -42,20 +42,20 @@ def main(game_file, level, enemy, terrain):
 
     grid = gridmaker(game_file)
 
-    while status != "finished":
+    while status == "ongoing":
 
         # === [ PLAYER'S VIEW ] ===
 
         print(green + "Level " + str(level) + " : " + enemy + reset)
         print(gridprinter(grid)) # prints grid
-
+        move = input(green + "It's your turn! === " + reset)
+       
         # === === === === === === ===
 
-        move = input("What's your next move? === ")
         input_val = input_validity(move)
 
         if input_val == "valid":
-            status, grid = gameplay(grid, terrain, move)
+            status, grid = gameplay(grid, terrain, enemy[0], move)
             #
         elif input_val == "quit":
             print(quit())
@@ -67,7 +67,7 @@ def main(game_file, level, enemy, terrain):
             #
         elif input_val == "wait":
             print(wait())
-            status, grid = gameplay(grid, terrain)
+            status, grid = gameplay(status, grid, terrain, enemy[0])
             #
         elif input_val == "restart":
             print(restart())

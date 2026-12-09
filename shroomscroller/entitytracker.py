@@ -5,14 +5,13 @@ def player_tracker(grid):
     for (y, data_pack) in enumerate(grid[(rows + 1):]):
         for (x, data) in enumerate(data_pack):
             if data == "+":
-                return (x, y)
+                return (y, x) # (x, y) written as (y, x) to correspond with how python reads grid coords (row first)
 
-def enemy_tracker(grid):
+def enemy_tracker(grid, enemy):
 
     rows = int(grid[0][0])
-    enemy = ("L", "J", "M")
 
     for (y, data_pack) in enumerate(grid[(rows + 1):]):
             for (x, data) in enumerate(data_pack):
-                if data in enemy:
-                    return (x, y)
+                if data == enemy:
+                    return (y, x)

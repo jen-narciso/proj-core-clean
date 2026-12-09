@@ -32,3 +32,15 @@ def inside(pair):
         return " " + str(pair[0]) + " "
     else:
         return "   "             # no entity
+
+# changing raw grid for new grids (swapping!)
+
+def gridmover(new_grid, p_entity, n_entity):
+
+    row = int(new_grid[0][0]) + 1
+    (rp_ent, cp_ent) = p_entity
+    (rn_ent, cn_ent) = n_entity
+
+    new_grid[row + rp_ent][cp_ent], new_grid[row + rn_ent][cn_ent] = new_grid[row + rn_ent][cn_ent], new_grid[row + rp_ent][cp_ent]
+    
+    return new_grid
