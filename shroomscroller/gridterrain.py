@@ -8,16 +8,15 @@ def gridterrain(game_data):
 
     game_data = gridmaker(game_data)
     rows = game_data[0][0]
-    columns = game_data[0][1]
 
     # storage bins
 
     traps = []
     obstacle = []
-    goal = []
-    
+    goal = ()
+
     # scanner yoohoo
-    
+
     for (y, data_pack) in enumerate(game_data[(rows + 1):]):
         for (x, data) in enumerate(data_pack):
             if data == "^":
@@ -25,6 +24,6 @@ def gridterrain(game_data):
             elif data == "#":
                 obstacle.append((x, y))
             elif data == "G":
-                goal.append((x, y))
+                goal = (x, y)
 
     return [traps, obstacle, goal]

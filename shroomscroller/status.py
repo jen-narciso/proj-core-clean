@@ -11,3 +11,6 @@ def restart():
 
 def quit():
     return "Are you sure you wanna quit?"
+
+def error(move):
+    return "You typed in an invalid character in" + str(move) + "." + "\nPlease retype again!"
