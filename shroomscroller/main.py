@@ -2,8 +2,7 @@ from opening import opening
 from gridmaker import gridmaker
 from gridprinter import gridprinter
 from copy import deepcopy
-from status import (win, lose, quit, error)
-from direction import direction
+from status import (win, lose, quit, error, wait, restart)
 from gridterrain import gridterrain
 from validity import (input_validity)
 from gameplay import gameplay
@@ -21,10 +20,6 @@ level_num = {
 open = opening()
 hint = ("Moving isn't always the best move. Sometimes, observing is.", "A man can't outrun a wild cat. Good thing he has the most powerful weapon there is, his mind.", "Every trial we face is a ghost from the past, returning in a different guise.")
 
-# === game outcomes
-
-status = "ongoing"
-
 # storage bin for all colors
 
 green = "\033[32m"
@@ -39,10 +34,12 @@ while True:
     except StopIteration:
         break
 
-# === 2 === GAME PROPER
+# === 2 === GAME PROPER (PER LEVEL)
 
 def main(game_file, level, enemy, terrain):
-    
+
+    status = "ongoing"
+
     grid = gridmaker(game_file)
 
     while status != "finished":
@@ -54,12 +51,31 @@ def main(game_file, level, enemy, terrain):
 
         # === === === === === === ===
 
-        move = input("It's now your turn! What's your next move? === ")
+        move = input("What's your next move? === ")
+        input_val = input_validity(move)
 
-        if input_validity(move) == True:
+        if input_val == "valid":
             status, grid = gameplay(grid, terrain, move)
+            #
+        elif input_val == "quit":
+            print(quit())
+            break
+            #
+        elif input_val == "hint":
+            print(hint[level - 1])
+            continue
+            #
+        elif input_val == "wait":
+            print(wait())
+            status, grid = gameplay(grid, terrain)
+            #
+        elif input_val == "restart":
+            print(restart())
+            return main(game_file, level, enemy, terrain)
+            #
         else:
             print(error(move))
+            continue
 
 # === 3 === EVERY SINGLE LEVEL...I PRAY THAT MY CODE IS WORKING RIGHT...
 
@@ -69,10 +85,9 @@ for level in level_num:
 
     terrain = gridterrain(levels[level - 1])
 
-    # continues on as long round continues
-    
-    while status != "finished":
-        main(levels[level - 1], level, level_num[level], terrain) # (str of file name to retrieve as game data, level no., enemy, terrain)
+    main(levels[level - 1], level, level_num[level], terrain)
+
+    # (str of file name to retrieve as game data, level no., enemy, terrain)
 
 # ====== UI CLEANER
 # Got it from the projectcore. Purpose is to clean the UI every recursion

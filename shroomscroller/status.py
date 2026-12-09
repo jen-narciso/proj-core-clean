@@ -12,5 +12,8 @@ def restart():
 def quit():
     return "Are you sure you wanna quit?"
 
+def wait():
+    return "The enemy keeps on moving. What's next?"
+
 def error(move):
-    return "You typed in an invalid character in" + str(move) + "." + "\nPlease retype again!"
+    return "You typed in an invalid character " + str(move) + "." + "\nPlease retype again!"

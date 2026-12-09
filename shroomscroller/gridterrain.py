@@ -7,7 +7,7 @@ def gridterrain(game_data):
     # preliminaries
 
     game_data = gridmaker(game_data)
-    rows = game_data[0][0]
+    rows = int(game_data[0][0])
 
     # storage bins
 

@@ -1,17 +1,19 @@
-# checks input
+# checks input validity
 
 def input_validity(moves):
-    valid_moves = ("W", "A", "S", "D", "X", "!", "H", "Q")
-    
-    input_validity = False
+    valid_moves = ("W", "A", "S", "D")
     
     for m in moves:
         if m.upper() in valid_moves:
-            input_validity = True
-        else:
-            return False
-
-    return input_validity
+            return "valid"
+        elif m.upper() == "Q":
+            return "quit"
+        elif m.upper() == "H":
+            return "hint"
+        elif m.upper() == "X":
+            return "wait"
+        elif m.upper() == "!":
+            return "restart"
 
 # checks move validity
 
